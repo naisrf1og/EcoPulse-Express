@@ -179,7 +179,6 @@ EcoPulse-Express/
 ```
 
 ---
-
 ## Security Notes
 
 - Passwords hashed with `bcryptjs` (cost factor 12).
