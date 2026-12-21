@@ -29,4 +29,10 @@ CREATE TABLE coins(id serial PRIMARY KEY,user_id int NOT NULL REFERENCES users,r
 CREATE TABLE rounds(id serial PRIMARY KEY,user_id int NOT NULL REFERENCES users,day date NOT NULL,items int[] NOT NULL,score int,UNIQUE(user_id,day));
 CREATE TABLE rewards(id serial PRIMARY KEY,code text UNIQUE NOT NULL,title text NOT NULL,partner text NOT NULL,description text NOT NULL,cost int NOT NULL CHECK(cost>0),stock int CHECK(stock>=0),active boolean DEFAULT true);
 CREATE TABLE redemptions(id serial PRIMARY KEY,user_id int REFERENCES users,reward_id int REFERENCES rewards,code text UNIQUE,cost int,created_at timestamptz DEFAULT now());
+CREATE INDEX IF NOT EXISTS idx_events_date ON events(event_date);
+CREATE INDEX IF NOT EXISTS idx_reports_owner ON reports(owner_id);
+CREATE INDEX IF NOT EXISTS idx_reports_status ON reports(status);
+CREATE INDEX IF NOT EXISTS idx_reports_assigned ON reports(assigned_volunteer_id);
+CREATE INDEX IF NOT EXISTS idx_coins_user_created ON coins(user_id, created_at);
+CREATE INDEX IF NOT EXISTS idx_redemptions_user ON redemptions(user_id);
 COMMIT;
