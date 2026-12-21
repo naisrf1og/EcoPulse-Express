@@ -13,7 +13,8 @@ Express 5 serves both the REST API and the vanilla HTML/CSS/JavaScript frontend 
 | 1 | Erlan Bayan | Gamification & UI Developer | My Garden, EcoCoin wallet and points system, reward shop, sorting mini-game, leaderboard, badges, and UI animations. |
 | 2 | Nurkeldi Nuray | Events & Admin Developer | Events section and cards, volunteer profiles and event registrations, Admin Panel, event management (create/delete), and user role management (User/Admin). |
 | 3 | Ushkempir Aruzhan | Frontend Developer | Header and navigation, Hero section, mobile menu, KZ/RU/EN localization (`i18n.js`), geolocation and interactive map, report submission form, and frontend validation. |
-| 4 | Abzhapparova Mukhlissa | Frontend & Data Developer | Reports list and cards, server data loading, text search, category/status filtering, priority sorting, report actions/confirmations, and city eco-statistics/analytics. |
+| 4 | Abzhapparova Mukhlissa | Frontend & Data Developer | Reports list and cards, server data loading, text search, category/status filtering, priority sorting, and city eco-statistics visualization.
+ |
 | 5 | Aliakbar Abdurrakhman | Backend & Database Developer | Backend architecture (Node.js + Express in `server.js`), PostgreSQL database design and setup (`schema.sql`, `seed.sql`, `setup.js`), REST API and CRUD routes, Zod validation, authentication (JWT, bcrypt), error handling, and `.env` configuration. |
 
 ---
