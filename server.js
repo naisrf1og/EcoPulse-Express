@@ -14,8 +14,8 @@ app.use(
     res.set("X-Request-ID", crypto.randomUUID());
     next();
   },
-  express.json(),
-  express.urlencoded({ extended: false }),
+  express.json({ limit: "100kb" }),
+  express.urlencoded({ extended: false, limit: "100kb" }),
 );
 function check(ok, status = 400, message = "Invalid input") {
   if (!ok) throw Object.assign(Error(message), { http: status });
@@ -45,6 +45,11 @@ function route(method, path, access, handler, status = 200) {
         } catch {
           check(false, 401, "Please log in");
         }
+        check(
+          /^\d+$/.test(String(uid || "")) && +uid >= 1 && +uid <= 2147483647,
+          401,
+          "Please log in",
+        );
         me = await one(
           "select " +
             fields +
@@ -57,7 +62,7 @@ function route(method, path, access, handler, status = 200) {
           check(me.role === "admin", 403, "Administrator privileges required");
       }
       for (const value of Object.values(req.params))
-        check(/^\d+$/.test(value) && +value <= 2147483647);
+        check(/^\d+$/.test(value) && +value >= 1 && +value <= 2147483647);
       const data = await handler({
         one,
         all,
@@ -71,7 +76,7 @@ function route(method, path, access, handler, status = 200) {
       if (status === 204) res.status(204).end();
       else res.status(status).json(data);
     } catch (e) {
-      await c.query("ROLLBACK");
+      await c.query("ROLLBACK").catch(() => {});
       throw e;
     } finally {
       c.release();
@@ -933,7 +938,7 @@ post("/api/rewards/:id/redeem", "user", async ({ one, id, me }) => {
     r.cost,
   );
   await award(one, me.id, "redeem", red.id, -r.cost);
-  await one("update rewards set stock=stock-1 where id=$1", id);
+  await one("update rewards set stock=stock-1 where id=$1 and stock is not null", id);
   return { ...red, balance: await balance(one, me.id) };
 });
 get("/api/wallet", "user", async ({ one, all, me }) => {
@@ -1056,6 +1061,18 @@ app.use((e, req, res, next) => {
   } else if (e.code === "23503") {
     status = 409;
     detail = "Related records exist";
+  } else if (e.type === "entity.too.large") {
+    status = 413;
+    detail = "Payload too large";
+  } else if (
+    e.code === "ECONNREFUSED" ||
+    e.code === "57P01" ||
+    e.code === "53300" ||
+    e.code === "ETIMEDOUT"
+  ) {
+    console.error(res.get("X-Request-ID"), e.code);
+    status = 503;
+    detail = "Service temporarily unavailable";
   } else if (
     e.code?.startsWith("22") ||
     e.code === "23514" ||
