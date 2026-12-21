@@ -461,10 +461,27 @@ function renderEvents() {
 }
 
 $("#eventGrid").addEventListener("click", async e => {
-  const btn = e.target.closest("button[data-act]"); if (!btn) return;
-  const ev = state.events.find(x => x.id === Number(btn.dataset.id)); if (!ev) return;
+  const btn = e.target.closest("button[data-act]");
+  if (!btn) return;
+
+  const ev = state.events.find(x => x.id === Number(btn.dataset.id));
+  if (!ev) return;
+
   const act = btn.dataset.act;
-  if (act === "join") {
+
+  if (act === "edit") {
+    editingEventId = ev.id;
+    renderEvents();
+    return;
+  }
+
+  if (act === "cancel-edit") {
+    editingEventId = null;
+    renderEvents();
+    return;
+  }
+
+  if (act === "join") { 
     if (!state.user) { openAuth("login"); return; }
     if (!state.volunteer) { toast(t("needProfile"), "err"); $("#volunteer").scrollIntoView({ behavior: "smooth" }); return; }
     const res = await busy(btn, () => api(`/api/events/${ev.id}/registrations`, { body: { volunteer_id: state.volunteer.id } }));
