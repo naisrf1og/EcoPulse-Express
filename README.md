@@ -18,6 +18,9 @@ Express 5 serves both the REST API and the vanilla HTML/CSS/JavaScript frontend 
 | 5 | Aliakbar Abdurrakhman | Backend & Database Developer | Backend architecture (Node.js + Express in `server.js`), PostgreSQL database design and setup (`schema.sql`, `seed.sql`, `setup.js`), REST API and CRUD routes, Zod validation, authentication (JWT, bcrypt), error handling, and `.env` configuration. |
 
 ---
+Note on GitHub Contributions
+
+During the development of EcoPulse, our team frequently met in person and worked together using a single laptop. As a result, some changes were committed under one team member’s GitHub account, and the commit history may not fully reflect each member’s individual contribution. The table above describes the responsibilities and actual contributions of each team member.
 
 ## Fixes & Improvements Table
 
