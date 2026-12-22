@@ -1,7 +1,7 @@
 /* EcoPulse негізгі UI логикасы.
  * Тәуелділіктер: config.js -> i18n.js (T, t, lang) -> api.js (api, getToken) -> map3d.js (EcoMap) -> app.js -> auth.js
  *
- * Күй (state): b
+ * Күй (state): 
  *   user       - /auth/me (null = анонимді)
  *   volunteer  - /api/volunteers/{id} (ағымдағы user-дің профилі, events тізімімен)
  *   reports, events, stats, insights - көпшілікке ашық деректер
